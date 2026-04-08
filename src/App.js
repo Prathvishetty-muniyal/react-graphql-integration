@@ -1,24 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import Header from './components/Header';
+import HomePage from './pages/HomePage';
+import CategoryList from './components/CategoryList';
+import PLP from './components/PLP';
+import UserContext from './utils/UserContext';
+import LocationPopup from './components/LocationPopup';
 
 function App() {
+  const [location, setLocation] = useState('Location');
+  const [showPopup, setShowPopup] = useState(false); // Start with popup hidden
+
+  const togglePopup = () => {
+    setShowPopup((prev) => !prev);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <UserContext.Provider value={{ location, setLocation }}>
+      <div className="App">
+        <Header togglePopup={togglePopup} /> {/* Pass togglePopup to Header */}
+        {showPopup && <LocationPopup togglePopup={togglePopup} />} {/* Show popup conditionally */}
+        <PLP />
+        <CategoryList />
+        <HomePage />
+      </div>
+    </UserContext.Provider>
   );
 }
 
